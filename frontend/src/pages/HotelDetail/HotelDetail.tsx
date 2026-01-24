@@ -1,0 +1,241 @@
+import React, { useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { Container, Grid, Title, Text, Group, Image, Rating, Badge, Button, Stack, Card, List, Divider, Tabs, Paper, Avatar } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+import BookingModal from '../../components/BookingModal/BookingModal';
+import { mockHotels } from '../../data/mockData';
+import { MapPin, Star, Wifi, Coffee, Car, Users, Wind } from 'lucide-react';
+
+
+const HotelDetail: React.FC = () => {
+  const { id } = useParams<{ id: string }>();
+  const hotel = mockHotels.find(h => h.id === id);
+  const [selectedRoomType, setSelectedRoomType] = useState<any>(null);
+  const [opened, { open, close }] = useDisclosure(false);
+
+  if (!hotel) {
+    return (
+      <Container size="xl" py="xl">
+        <Title order={2}>Hotel not found</Title>
+      </Container>
+    );
+  }
+
+  const handleBookRoom = (roomType: any) => {
+    setSelectedRoomType(roomType);
+    open();
+  };
+
+  const handleBookingSubmit = async (data: any) => {
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    console.log('Booking submitted:', {
+      hotel: hotel.name,
+      room: selectedRoomType?.name,
+      ...data,
+    });
+    alert('Booking confirmed successfully!');
+  };
+
+  const amenitiesIcons: Record<string, any> = {
+    'WiFi': Wifi,
+    'Pool': Users,
+    'Spa': Star,
+    'Gym': Users,
+    'Restaurant': Coffee,
+    'Parking': Car,
+    'Air Conditioning': Wind,
+  };
+
+  return (
+    <Container size="xl" py="xl">
+      <Stack gap="xl">
+        <Stack gap="xs">
+          <Title order={1}>{hotel.name}</Title>
+          <Group>
+            <Group gap="xs">
+              <MapPin size={18} />
+              <Text>{hotel.location}, {hotel.city}, {hotel.country}</Text>
+            </Group>
+            <Group gap="xs">
+              <Rating value={hotel.rating} fractions={2} readOnly />
+              <Text fw={500}>{hotel.rating.toFixed(1)}</Text>
+              <Text c="dimmed">({hotel.reviewCount} reviews)</Text>
+            </Group>
+          </Group>
+        </Stack>
+
+        <Grid>
+          <Grid.Col span={{ base: 12, lg: 8 }}>
+            <Image
+              src={hotel.images[0]}
+              height={400}
+              radius="md"
+              alt={hotel.name}
+              fit="cover"
+            />
+            <Group mt="md" gap="xs">
+              {hotel.images.slice(1).map((img, index) => (
+                <Image
+                  key={index}
+                  src={img}
+                  height={100}
+                  width="30%"
+                  radius="sm"
+                  alt={`${hotel.name} ${index + 1}`}
+                  fit="cover"
+                />
+              ))}
+            </Group>
+          </Grid.Col>
+          <Grid.Col span={{ base: 12, lg: 4 }}>
+            <Paper withBorder p="lg" radius="md">
+              <Stack gap="md">
+                <Title order={3}>Quick Facts</Title>
+                <List spacing="sm">
+                  <List.Item icon={<Star size={16} />}>{hotel.rating.toFixed(1)} rating from {hotel.reviewCount} reviews</List.Item>
+                  <List.Item icon={<MapPin size={16} />}>Located in {hotel.city}, {hotel.country}</List.Item>
+                  <List.Item>Starting from ${hotel.price}/night</List.Item>
+                </List>
+                <Divider />
+                <Title order={4}>Amenities</Title>
+                <Group gap="xs">
+                  {hotel.amenities.slice(0, 6).map((amenity, index) => {
+                    const Icon = amenitiesIcons[amenity];
+                    return (
+                      <Badge
+                        key={index}
+                        variant="light"
+                        leftSection={Icon ? <Icon size={12} /> : undefined}
+                      >
+                        {amenity}
+                      </Badge>
+                    );
+                  })}
+                </Group>
+                <Button size="lg" fullWidth onClick={() => handleBookRoom(hotel.roomTypes[0])}>Book Now</Button>
+              </Stack>
+            </Paper>
+          </Grid.Col>
+        </Grid>
+
+        <Tabs defaultValue="overview">
+          <Tabs.List>
+            <Tabs.Tab value="overview">Overview</Tabs.Tab>
+            <Tabs.Tab value="rooms">Rooms</Tabs.Tab>
+            <Tabs.Tab value="reviews">Reviews</Tabs.Tab>
+          </Tabs.List>
+
+          <Tabs.Panel value="overview" pt="md">
+            <Stack gap="md">
+              <Title order={3}>About this property</Title>
+              <Text>{hotel.description}</Text>
+              
+              <Title order={4}>Amenities</Title>
+              <Grid>
+                {hotel.amenities.map((amenity, index) => {
+                  const Icon = amenitiesIcons[amenity];
+                  return (
+                    <Grid.Col key={index} span={{ base: 6, sm: 4, md: 3 }}>
+                      <Group gap="xs">
+                        {Icon && <Icon size={18} />}
+                        <Text>{amenity}</Text>
+                      </Group>
+                    </Grid.Col>
+                  );
+                })}
+              </Grid>
+            </Stack>
+          </Tabs.Panel>
+
+          <Tabs.Panel value="rooms" pt="md">
+            <Stack gap="lg">
+              {hotel.roomTypes.map((roomType) => (
+                <Card key={roomType.id} withBorder>
+                  <Grid>
+                    <Grid.Col span={{ base: 12, md: 4 }}>
+                      <Image
+                        src={roomType.images[0]}
+                        height={200}
+                        radius="md"
+                        alt={roomType.name}
+                        fit="cover"
+                      />
+                    </Grid.Col>
+                    <Grid.Col span={{ base: 12, md: 8 }}>
+                      <Stack gap="sm">
+                        <Group justify="space-between">
+                          <Title order={4}>{roomType.name}</Title>
+                          <Text fw={500} size="lg">${roomType.price}/night</Text>
+                        </Group>
+                        <Text c="dimmed">{roomType.description}</Text>
+                        <Group>
+                          <Badge variant="light">Capacity: {roomType.capacity} guests</Badge>
+                          {roomType.amenities.slice(0, 3).map((amenity, index) => (
+                            <Badge key={index} variant="outline">{amenity}</Badge>
+                          ))}
+                        </Group>
+                        <Group justify="space-between" mt="md">
+                          <List size="sm">
+                            {roomType.amenities.map((amenity, index) => (
+                              <List.Item key={index}>{amenity}</List.Item>
+                            ))}
+                          </List>
+                          <Button onClick={() => handleBookRoom(roomType)}>Select Room</Button>
+                        </Group>
+                      </Stack>
+                    </Grid.Col>
+                  </Grid>
+                </Card>
+              ))}
+            </Stack>
+          </Tabs.Panel>
+
+          <Tabs.Panel value="reviews" pt="md">
+            <Stack gap="md">
+              <Group justify="space-between">
+                <Stack gap={0}>
+                  <Title order={3}>Guest Reviews</Title>
+                  <Group>
+                    <Rating value={hotel.rating} size="lg" readOnly />
+                    <Text fw={500} size="lg">{hotel.rating.toFixed(1)}</Text>
+                    <Text c="dimmed">• {hotel.reviewCount} reviews</Text>
+                  </Group>
+                </Stack>
+              </Group>
+              
+              <Card withBorder>
+                <Stack gap="md">
+                  <Group>
+                    <Avatar color="blue" radius="xl">JD</Avatar>
+                    <Stack gap={0}>
+                      <Text fw={500}>John Doe</Text>
+                      <Text size="sm" c="dimmed">December 2024</Text>
+                    </Stack>
+                    <Rating value={5} readOnly />
+                  </Group>
+                  <Text>
+                    Amazing stay! The hotel exceeded all expectations. The room was spacious and clean, 
+                    staff was friendly, and location was perfect.
+                  </Text>
+                </Stack>
+              </Card>
+            </Stack>
+          </Tabs.Panel>
+        </Tabs>
+
+        {selectedRoomType && (
+          <BookingModal
+            opened={opened}
+            onClose={close}
+            hotel={hotel}
+            roomType={selectedRoomType}
+            onSubmit={handleBookingSubmit}
+          />
+        )}
+      </Stack>
+    </Container>
+  );
+};
+
+export default HotelDetail;
