@@ -24,7 +24,7 @@ const HotelCard: React.FC<HotelCardProps> = ({ hotel, onBook }) => {
       <Stack gap="xs" mt="md">
         <Group justify="space-between" align="flex-start">
           <Text fw={500} size="lg" lineClamp={1}>{hotel.name}</Text>
-          <Badge color="blue" variant="light">${hotel.price}/night</Badge>
+          <Badge color="blue" variant="light">${hotel.price}/ночь</Badge>
         </Group>
 
         <Group gap="xs">
@@ -37,7 +37,7 @@ const HotelCard: React.FC<HotelCardProps> = ({ hotel, onBook }) => {
         <Group justify="space-between" align="center">
           <Group gap="xs">
             <Rating value={hotel.rating} fractions={2} readOnly />
-            <Text size="sm">{hotel.rating.toFixed(1)} ({hotel.reviewCount} reviews)</Text>
+            <Text size="sm">{hotel.rating.toFixed(1)} ({hotel.reviewCount} отзывов)</Text>
           </Group>
           
           <Group gap="xs">
@@ -47,7 +47,7 @@ const HotelCard: React.FC<HotelCardProps> = ({ hotel, onBook }) => {
           </Group>
         </Group>
 
-        <Button fullWidth mt="sm" onClick={() => onBook(hotel)}>Book Now</Button>
+        <Button fullWidth mt="sm" onClick={() => onBook(hotel)}>Забронировать</Button>
       </Stack>
     </Card>
   );

@@ -6,9 +6,9 @@ import { Home, BookOpen, User, LogOut, Settings } from 'lucide-react';
 
 const Header: React.FC = () => {
   const user = {
-    name: 'John Doe',
-    email: 'john@example.com',
-    avatar: 'JD',
+    name: 'Сергей Чернышёв',
+    email: 'postsergeyu@gmail.com',
+    avatar: 'СЧ',
   };
 
   return (
@@ -28,7 +28,7 @@ const Header: React.FC = () => {
           to="/"
           visibleFrom="sm"
         >
-          Home
+          Главная
         </Button>
         <Button
           variant="subtle"
@@ -37,7 +37,7 @@ const Header: React.FC = () => {
           to="/bookings"
           visibleFrom="sm"
         >
-          My Bookings
+          Мои бронирования
         </Button>
         
         <Menu shadow="md" width={200}>
@@ -51,7 +51,7 @@ const Header: React.FC = () => {
             </Avatar>
           </Menu.Target>
           <Menu.Dropdown>
-            <Menu.Label>Account</Menu.Label>
+            <Menu.Label>Аккаунт</Menu.Label>
             <Menu.Item
               leftSection={<User style={{ width: rem(14), height: rem(14) }} />}
             >
@@ -60,14 +60,14 @@ const Header: React.FC = () => {
             <Menu.Item
               leftSection={<Settings style={{ width: rem(14), height: rem(14) }} />}
             >
-              Settings
+              Настройки
             </Menu.Item>
             <Menu.Divider />
             <Menu.Item
               leftSection={<LogOut style={{ width: rem(14), height: rem(14) }} />}
               color="red"
             >
-              Logout
+              Выйти
             </Menu.Item>
           </Menu.Dropdown>
         </Menu>

@@ -16,7 +16,7 @@ const HotelDetail: React.FC = () => {
   if (!hotel) {
     return (
       <Container size="xl" py="xl">
-        <Title order={2}>Hotel not found</Title>
+        <Title order={2}>Отель не найден</Title>
       </Container>
     );
   }
@@ -29,12 +29,12 @@ const HotelDetail: React.FC = () => {
   const handleBookingSubmit = async (data: any) => {
     // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 1000));
-    console.log('Booking submitted:', {
+    console.log('Броинрование отправлено:', {
       hotel: hotel.name,
       room: selectedRoomType?.name,
       ...data,
     });
-    alert('Booking confirmed successfully!');
+    alert('Бронирование успешно подтверждено!');
   };
 
   const amenitiesIcons: Record<string, any> = {
@@ -60,7 +60,7 @@ const HotelDetail: React.FC = () => {
             <Group gap="xs">
               <Rating value={hotel.rating} fractions={2} readOnly />
               <Text fw={500}>{hotel.rating.toFixed(1)}</Text>
-              <Text c="dimmed">({hotel.reviewCount} reviews)</Text>
+              <Text c="dimmed">({hotel.reviewCount} отзывов)</Text>
             </Group>
           </Group>
         </Stack>
@@ -91,14 +91,14 @@ const HotelDetail: React.FC = () => {
           <Grid.Col span={{ base: 12, lg: 4 }}>
             <Paper withBorder p="lg" radius="md">
               <Stack gap="md">
-                <Title order={3}>Quick Facts</Title>
+                <Title order={3}>Основная информация</Title>
                 <List spacing="sm">
-                  <List.Item icon={<Star size={16} />}>{hotel.rating.toFixed(1)} rating from {hotel.reviewCount} reviews</List.Item>
-                  <List.Item icon={<MapPin size={16} />}>Located in {hotel.city}, {hotel.country}</List.Item>
-                  <List.Item>Starting from ${hotel.price}/night</List.Item>
+                  <List.Item icon={<Star size={16} />}>Рейтинг {hotel.rating.toFixed(1)} на основе {hotel.reviewCount} отзывов</List.Item>
+                  <List.Item icon={<MapPin size={16} />}>Расположение: {hotel.city}, {hotel.country}</List.Item>
+                  <List.Item>От ${hotel.price}/ночь</List.Item>
                 </List>
                 <Divider />
-                <Title order={4}>Amenities</Title>
+                <Title order={4}>Удобства</Title>
                 <Group gap="xs">
                   {hotel.amenities.slice(0, 6).map((amenity, index) => {
                     const Icon = amenitiesIcons[amenity];
@@ -113,7 +113,7 @@ const HotelDetail: React.FC = () => {
                     );
                   })}
                 </Group>
-                <Button size="lg" fullWidth onClick={() => handleBookRoom(hotel.roomTypes[0])}>Book Now</Button>
+                <Button size="lg" fullWidth onClick={() => handleBookRoom(hotel.roomTypes[0])}>Забронировать сейчас</Button>
               </Stack>
             </Paper>
           </Grid.Col>
@@ -121,17 +121,17 @@ const HotelDetail: React.FC = () => {
 
         <Tabs defaultValue="overview">
           <Tabs.List>
-            <Tabs.Tab value="overview">Overview</Tabs.Tab>
-            <Tabs.Tab value="rooms">Rooms</Tabs.Tab>
-            <Tabs.Tab value="reviews">Reviews</Tabs.Tab>
+            <Tabs.Tab value="overview">Обзор</Tabs.Tab>
+            <Tabs.Tab value="rooms">Номера</Tabs.Tab>
+            <Tabs.Tab value="reviews">Отзывы</Tabs.Tab>
           </Tabs.List>
 
           <Tabs.Panel value="overview" pt="md">
             <Stack gap="md">
-              <Title order={3}>About this property</Title>
+              <Title order={3}>Об отеле</Title>
               <Text>{hotel.description}</Text>
               
-              <Title order={4}>Amenities</Title>
+              <Title order={4}>Удобства</Title>
               <Grid>
                 {hotel.amenities.map((amenity, index) => {
                   const Icon = amenitiesIcons[amenity];
@@ -166,11 +166,11 @@ const HotelDetail: React.FC = () => {
                       <Stack gap="sm">
                         <Group justify="space-between">
                           <Title order={4}>{roomType.name}</Title>
-                          <Text fw={500} size="lg">${roomType.price}/night</Text>
+                          <Text fw={500} size="lg">${roomType.price}/ночь</Text>
                         </Group>
                         <Text c="dimmed">{roomType.description}</Text>
                         <Group>
-                          <Badge variant="light">Capacity: {roomType.capacity} guests</Badge>
+                          <Badge variant="light">Вместимость: {roomType.capacity} гостей</Badge>
                           {roomType.amenities.slice(0, 3).map((amenity, index) => (
                             <Badge key={index} variant="outline">{amenity}</Badge>
                           ))}
@@ -181,7 +181,7 @@ const HotelDetail: React.FC = () => {
                               <List.Item key={index}>{amenity}</List.Item>
                             ))}
                           </List>
-                          <Button onClick={() => handleBookRoom(roomType)}>Select Room</Button>
+                          <Button onClick={() => handleBookRoom(roomType)}>Выбрать номер</Button>
                         </Group>
                       </Stack>
                     </Grid.Col>
@@ -195,11 +195,11 @@ const HotelDetail: React.FC = () => {
             <Stack gap="md">
               <Group justify="space-between">
                 <Stack gap={0}>
-                  <Title order={3}>Guest Reviews</Title>
+                  <Title order={3}>Отзывы гостей</Title>
                   <Group>
                     <Rating value={hotel.rating} size="lg" readOnly />
                     <Text fw={500} size="lg">{hotel.rating.toFixed(1)}</Text>
-                    <Text c="dimmed">• {hotel.reviewCount} reviews</Text>
+                    <Text c="dimmed">• {hotel.reviewCount} отзывов</Text>
                   </Group>
                 </Stack>
               </Group>
@@ -207,16 +207,16 @@ const HotelDetail: React.FC = () => {
               <Card withBorder>
                 <Stack gap="md">
                   <Group>
-                    <Avatar color="blue" radius="xl">JD</Avatar>
+                    <Avatar color="blue" radius="xl">СЧ</Avatar>
                     <Stack gap={0}>
-                      <Text fw={500}>John Doe</Text>
-                      <Text size="sm" c="dimmed">December 2024</Text>
+                      <Text fw={500}>Сергей Чернышёв</Text>
+                      <Text size="sm" c="dimmed">Декабрь 2024</Text>
                     </Stack>
                     <Rating value={5} readOnly />
                   </Group>
                   <Text>
-                    Amazing stay! The hotel exceeded all expectations. The room was spacious and clean, 
-                    staff was friendly, and location was perfect.
+                    Замечательный отдых! Отель превзошел все ожидания. Номер был просторным и чистым, 
+                    персонал дружелюбным, а расположение идеальным.
                   </Text>
                 </Stack>
               </Card>

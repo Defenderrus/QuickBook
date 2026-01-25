@@ -40,7 +40,7 @@ const MyBookings: React.FC = () => {
   };
 
   const confirmCancel = () => {
-    console.log('Cancelling booking:', selectedBooking?.id);
+    console.log('Отмена бронирования:', selectedBooking?.id);
     // Add cancellation logic here
     close();
   };
@@ -58,15 +58,15 @@ const MyBookings: React.FC = () => {
     <Container size="xl" py="xl">
       <Stack gap="xl">
         <Stack gap="xs">
-          <Title order={1}>My Bookings</Title>
-          <Text c="dimmed">Manage your upcoming, past, and cancelled bookings</Text>
+          <Title order={1}>Мои бронирования</Title>
+          <Text c="dimmed">Управляйте предстоящими, прошедшими и отменёнными бронированиями</Text>
         </Stack>
 
         <Tabs value={activeTab} onChange={(value) => setSelectedBooking(value as any)}>
           <Tabs.List>
-            <Tabs.Tab value="upcoming">Upcoming</Tabs.Tab>
-            <Tabs.Tab value="past">Past</Tabs.Tab>
-            <Tabs.Tab value="cancelled">Cancelled</Tabs.Tab>
+            <Tabs.Tab value="upcoming">Предстоящие</Tabs.Tab>
+            <Tabs.Tab value="past">Прошлые</Tabs.Tab>
+            <Tabs.Tab value="cancelled">Отменённые</Tabs.Tab>
           </Tabs.List>
 
           <Tabs.Panel value={activeTab} pt="md">
@@ -74,12 +74,16 @@ const MyBookings: React.FC = () => {
               <Alert 
                 variant="light" 
                 color="blue" 
-                title={`No ${activeTab} bookings`}
+                title={
+                  activeTab === 'upcoming' 
+                    ? "Нет предстоящих бронирований" 
+                    : `Нет ${activeTab === 'past' ? 'прошедших' : 'отмененных'} бронирований`
+                }
                 icon={<AlertCircle size={20} />}
               >
                 {activeTab === 'upcoming' 
-                  ? "You don't have any upcoming bookings."
-                  : `You don't have any ${activeTab} bookings.`}
+                  ? "У вас нет предстоящих бронирований."
+                  : `У вас нет ${activeTab === 'past' ? 'прошедших' : 'отмененных'} бронирований.`}
               </Alert>
             ) : (
               <Stack gap="md">
@@ -111,27 +115,27 @@ const MyBookings: React.FC = () => {
                             </Group>
                             <Group gap="xs">
                               <Users size={16} />
-                              <Text size="sm">{booking.guests} guests • {booking.roomType?.name}</Text>
+                              <Text size="sm">{booking.guests} гостей • {booking.roomType?.name}</Text>
                             </Group>
                           </Group>
 
                           <Group gap="lg" mt="sm">
                             <Stack gap={0}>
-                              <Text size="sm" fw={500}>Check-in</Text>
+                              <Text size="sm" fw={500}>Заезд</Text>
                               <Group gap="xs">
                                 <Calendar size={16} />
-                                <Text>{format(booking.checkIn, 'MMM dd, yyyy')}</Text>
+                                <Text>{format(booking.checkIn, 'dd MMM, yyyy')}</Text>
                               </Group>
                             </Stack>
                             <Stack gap={0}>
-                              <Text size="sm" fw={500}>Check-out</Text>
+                              <Text size="sm" fw={500}>Выезд</Text>
                               <Group gap="xs">
                                 <Calendar size={16} />
-                                <Text>{format(booking.checkOut, 'MMM dd, yyyy')}</Text>
+                                <Text>{format(booking.checkOut, 'dd MMM, yyyy')}</Text>
                               </Group>
                             </Stack>
                             <Stack gap={0}>
-                              <Text size="sm" fw={500}>Total</Text>
+                              <Text size="sm" fw={500}>Итого</Text>
                               <Group gap="xs">
                                 <CreditCard size={16} />
                                 <Text fw={500}>${booking.totalPrice}</Text>
@@ -140,7 +144,7 @@ const MyBookings: React.FC = () => {
                           </Group>
 
                           <Group justify="space-between" mt="md">
-                            <Text size="sm" c="dimmed">Booking ID: {booking.id} • {format(booking.createdAt, 'MMM dd, yyyy')}</Text>
+                            <Text size="sm" c="dimmed">ID бронирования: {booking.id} • {format(booking.createdAt, 'dd MMM, yyyy')}</Text>
                             {activeTab === 'upcoming' && (
                               <Button
                                 variant="outline"
@@ -148,7 +152,7 @@ const MyBookings: React.FC = () => {
                                 leftSection={<X size={16} />}
                                 onClick={() => handleCancelBooking(booking)}
                               >
-                                Cancel Booking
+                                Отменить бронирование
                               </Button>
                             )}
                           </Group>
@@ -163,13 +167,13 @@ const MyBookings: React.FC = () => {
         </Tabs>
       </Stack>
 
-      <Modal opened={opened} onClose={close} title="Cancel Booking" centered>
+      <Modal opened={opened} onClose={close} title="Отменить бронирование" centered>
         <Stack gap="md">
-          <Text>Are you sure you want to cancel your booking at {selectedBooking?.hotel?.name}?</Text>
-          <Text size="sm" c="dimmed">Cancellation fees may apply. Please check the cancellation policy.</Text>
+          <Text>Вы уверены, что хотите отменить бронирование в отеле {selectedBooking?.hotel?.name}?</Text>
+          <Text size="sm" c="dimmed">Могут применяться штрафы за отмену. Пожалуйста, проверьте правила отмены.</Text>
           <Group justify="flex-end" mt="md">
-            <Button variant="outline" onClick={close}>Keep Booking</Button>
-            <Button color="red" onClick={confirmCancel}>Cancel Booking</Button>
+            <Button variant="outline" onClick={close}>Оставить бронирование</Button>
+            <Button color="red" onClick={confirmCancel}>Отменить бронирование</Button>
           </Group>
         </Stack>
       </Modal>

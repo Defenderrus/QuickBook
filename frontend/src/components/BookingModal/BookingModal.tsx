@@ -38,12 +38,12 @@ const BookingModal: React.FC<BookingModalProps> = ({
       rooms: 1,
     },
     validate: {
-      checkIn: (value) => (!value ? 'Check-in date is required' : null),
-      checkOut: (value) => (!value ? 'Check-out date is required' : null),
+      checkIn: (value) => (!value ? 'Укажите дату заезда' : null),
+      checkOut: (value) => (!value ? 'Укажите дату выезда' : null),
       guests: (value, values) => {
-        if (!value || value < 1) return 'At least 1 guest is required';
+        if (!value || value < 1) return 'Минимум 1 гость';
         if (value > roomType.capacity * values.rooms) {
-          return `Maximum ${roomType.capacity * values.rooms} guests for ${values.rooms} room(s)`;
+          return `Максимум ${roomType.capacity * values.rooms} гостей для ${values.rooms} номеров`;
         }
         return null;
       },
@@ -57,7 +57,7 @@ const BookingModal: React.FC<BookingModalProps> = ({
       form.reset();
       onClose();
     } catch (error) {
-      console.error('Booking failed:', error);
+      console.error('Ошибка бронирования:', error);
     } finally {
       setIsLoading(false);
     }
@@ -88,7 +88,7 @@ const BookingModal: React.FC<BookingModalProps> = ({
     <Modal
       opened={opened}
       onClose={onClose}
-      title={`Book ${hotel.name}`}
+      title={`Бронирование ${hotel.name}`}
       size="lg"
       centered
     >
@@ -107,15 +107,15 @@ const BookingModal: React.FC<BookingModalProps> = ({
                 <Text fw={500} size="lg">{roomType.name}</Text>
                 <Text c="dimmed" size="sm">{roomType.description}</Text>
                 <Group>
-                  <Text fw={500}>${roomType.price}/night</Text>
-                  <Text size="sm" c="dimmed">• Capacity: {roomType.capacity} guests</Text>
+                  <Text fw={500}>${roomType.price}/ночь</Text>
+                  <Text size="sm" c="dimmed">• Вместимость: {roomType.capacity} гостей</Text>
                 </Group>
                 <List size="sm" spacing="xs">
                   {roomType.amenities.slice(0, 3).map((amenity, index) => (
                     <List.Item key={index}>{amenity}</List.Item>
                   ))}
                   {roomType.amenities.length > 3 && (
-                    <List.Item>+{roomType.amenities.length - 3} more</List.Item>
+                    <List.Item>+{roomType.amenities.length - 3} ещё</List.Item>
                   )}
                 </List>
               </Stack>
@@ -124,8 +124,8 @@ const BookingModal: React.FC<BookingModalProps> = ({
 
           <DatePickerInput
             type="range"
-            label="Check-in / Check-out"
-            placeholder="Select dates"
+            label="Заезд / Выезд"
+            placeholder="Выбор даты"
             leftSection={<Calendar size={16} />}
             minDate={new Date()}
             value={[form.values.checkIn, form.values.checkOut]}
@@ -135,16 +135,16 @@ const BookingModal: React.FC<BookingModalProps> = ({
 
           <Group grow>
             <NumberInput
-              label="Guests"
-              placeholder="Number of guests"
+              label="Гости"
+              placeholder="Количество гостей"
               leftSection={<Users size={16} />}
               min={1}
               max={roomType.capacity * form.values.rooms}
               {...form.getInputProps('guests')}
             />
             <NumberInput
-              label="Rooms"
-              placeholder="Number of rooms"
+              label="Номера"
+              placeholder="Количество номеров"
               min={1}
               max={5}
               {...form.getInputProps('rooms')}
@@ -154,18 +154,18 @@ const BookingModal: React.FC<BookingModalProps> = ({
           {nights > 0 && (
             <Paper withBorder p="md" radius="md">
               <Stack gap="xs">
-                <Text fw={500} size="lg" mb="xs">Booking Summary</Text>
+                <Text fw={500} size="lg" mb="xs">Сводка бронирования</Text>
                 <Group justify="space-between">
-                  <Text size="sm">Room price</Text>
-                  <Text size="sm">${roomType.price} × {nights} nights</Text>
+                  <Text size="sm">Цена номера</Text>
+                  <Text size="sm">${roomType.price} × {nights} ночей</Text>
                 </Group>
                 <Group justify="space-between">
-                  <Text size="sm">Number of rooms</Text>
+                  <Text size="sm">Количество номеров</Text>
                   <Text size="sm">× {form.values.rooms}</Text>
                 </Group>
                 <Divider my="xs" />
                 <Group justify="space-between">
-                  <Text fw={500}>Total</Text>
+                  <Text fw={500}>Итого</Text>
                   <Text fw={500} size="lg">${totalPrice}</Text>
                 </Group>
               </Stack>
@@ -178,7 +178,7 @@ const BookingModal: React.FC<BookingModalProps> = ({
               onClick={onClose}
               leftSection={<X size={20} />}
             >
-              Cancel
+              Отмена
             </Button>
             <Button
               type="submit"
@@ -186,7 +186,7 @@ const BookingModal: React.FC<BookingModalProps> = ({
               leftSection={<CheckCircle size={20} />}
               disabled={nights === 0}
             >
-              Confirm Booking
+              Подтвердить бронирование
             </Button>
           </Group>
         </Stack>

@@ -79,14 +79,14 @@ const Home: React.FC = () => {
     setIsBooking(true);
     // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 1000));
-    console.log('Booking submitted:', {
+    console.log('Бронирование отправлено:', {
       hotel: selectedHotel?.name,
       room: selectedRoomType?.name,
       ...data,
     });
     setIsBooking(false);
     // Show success notification
-    alert('Booking confirmed successfully!');
+    alert('Бронирование успешно подтверждено!');
   };
 
   return (
@@ -94,10 +94,10 @@ const Home: React.FC = () => {
       <Stack gap="xl">
         <Stack gap="xs" align="center" mb="lg">
           <Title order={1} style={{ textAlign: 'center' }}>
-            Find Your Perfect Stay
+            Найдите идеальное место для отдыха
           </Title>
           <Text c="dimmed" size="lg" style={{ textAlign: 'center' }}>
-            Book hotels, apartments, and vacation rentals around the world
+            Бронируйте отели, апартаменты и дома для отпуска по всему миру
           </Text>
         </Stack>
 
@@ -108,16 +108,16 @@ const Home: React.FC = () => {
           <Grid.Col span={{ base: 12, lg: 8 }}>
             <Stack gap="md">
               <Group justify="space-between">
-                <Text size="lg" fw={500}>{filteredHotels.length} properties found</Text>
+                <Text size="lg" fw={500}>Найдено {filteredHotels.length} объектов</Text>
                 <Select
-                  placeholder="Sort by"
+                  placeholder="Сортировать по"
                   value={sortBy}
                   onChange={(value) => setSortBy(value || 'popular')}
                   data={[
-                    { value: 'popular', label: 'Most Popular' },
-                    { value: 'rating', label: 'Highest Rating' },
-                    { value: 'price-low', label: 'Price: Low to High' },
-                    { value: 'price-high', label: 'Price: High to Low' },
+                    { value: 'popular', label: 'Популярные' },
+                    { value: 'rating', label: 'Высокий рейтинг' },
+                    { value: 'price-low', label: 'Цена: по возрастанию' },
+                    { value: 'price-high', label: 'Цена: по убыванию' },
                   ]}
                   style={{ width: 200 }}
                 />
@@ -157,10 +157,10 @@ const Home: React.FC = () => {
                     <Alert 
                       variant="light" 
                       color="blue" 
-                      title="No hotels found"
+                      title="Отели не найдены"
                       icon={<Info size={20} />}
                     >
-                      Try adjusting your search filters or search in a different location.
+                      Попробуйте изменить параметры поиска или выберите другое направление.
                     </Alert>
                   )}
                 </>

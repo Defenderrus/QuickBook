@@ -13,17 +13,17 @@ interface SearchFiltersProps {
 
 const amenitiesOptions = [
   { value: 'WiFi', label: 'WiFi' },
-  { value: 'Pool', label: 'Pool' },
-  { value: 'Spa', label: 'Spa' },
-  { value: 'Gym', label: 'Gym' },
-  { value: 'Parking', label: 'Parking' },
-  { value: 'Breakfast', label: 'Breakfast' },
-  { value: 'Air Conditioning', label: 'Air Conditioning' },
-  { value: 'Pet Friendly', label: 'Pet Friendly' },
-  { value: 'Restaurant', label: 'Restaurant' },
-  { value: 'Bar', label: 'Bar' },
-  { value: 'Beach Access', label: 'Beach Access' },
-  { value: 'Fireplace', label: 'Fireplace' },
+  { value: 'Pool', label: 'Бассейн' },
+  { value: 'Spa', label: 'СПА' },
+  { value: 'Gym', label: 'Тренажёрный зал' },
+  { value: 'Parking', label: 'Парковка' },
+  { value: 'Breakfast', label: 'Завтрак' },
+  { value: 'Air Conditioning', label: 'Кондиционер' },
+  { value: 'Pet Friendly', label: 'Разрешены питомцы' },
+  { value: 'Restaurant', label: 'Ресторан' },
+  { value: 'Bar', label: 'Бар' },
+  { value: 'Beach Access', label: 'Доступ к пляжу' },
+  { value: 'Fireplace', label: 'Камин' },
 ];
 
 const SearchFilters: React.FC<SearchFiltersProps> = ({
@@ -47,12 +47,12 @@ const SearchFilters: React.FC<SearchFiltersProps> = ({
       <Stack gap="lg">
         <Group>
           <Filter size={20} />
-          <Title order={4}>Filters</Title>
+          <Title order={4}>Фильтры</Title>
         </Group>
 
         <TextInput
-          label="Destination"
-          placeholder="Where do you want to go?"
+          label="Направление"
+          placeholder="Куда вы хотите поехать?"
           leftSection={<Search size={16} />}
           value={filters.destination}
           onChange={(e) => onChange({ ...filters, destination: e.target.value })}
@@ -60,8 +60,8 @@ const SearchFilters: React.FC<SearchFiltersProps> = ({
 
         <DatePickerInput
           type="range"
-          label="Check-in / Check-out"
-          placeholder="Select dates"
+          label="Заезд / Выезд"
+          placeholder="Выбор даты"
           leftSection={<Calendar size={16} />}
           value={[filters.checkIn, filters.checkOut]}
           onChange={handleDateChange}
@@ -69,8 +69,8 @@ const SearchFilters: React.FC<SearchFiltersProps> = ({
 
         <Group grow>
           <NumberInput
-            label="Guests"
-            placeholder="Number of guests"
+            label="Гости"
+            placeholder="Количество гостей"
             leftSection={<UsersIcon size={16} />}
             min={1}
             max={10}
@@ -78,8 +78,8 @@ const SearchFilters: React.FC<SearchFiltersProps> = ({
             onChange={(value) => onChange({ ...filters, guests: Number(value) })}
           />
           <NumberInput
-            label="Rooms"
-            placeholder="Number of rooms"
+            label="Номера"
+            placeholder="Количество номеров"
             min={1}
             max={5}
             value={filters.rooms}
@@ -88,7 +88,7 @@ const SearchFilters: React.FC<SearchFiltersProps> = ({
         </Group>
 
         <Stack gap="lg">
-          <Text size="sm" fw={500}>Price Range</Text>
+          <Text size="sm" fw={500}>Диапазон цен</Text>
           <RangeSlider
             min={0}
             max={1000}
@@ -123,7 +123,7 @@ const SearchFilters: React.FC<SearchFiltersProps> = ({
           searchable
         />
 
-        <Button onClick={onSearch} fullWidth size="md">Search Hotels</Button>
+        <Button onClick={onSearch} fullWidth size="md">Поиск отелей</Button>
       </Stack>
     </Paper>
   );
